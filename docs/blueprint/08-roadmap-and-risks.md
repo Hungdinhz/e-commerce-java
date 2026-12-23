@@ -10,10 +10,10 @@
 - **Mục tiêu:** Dựng Docker tối giản (Postgres + Mailpit), bật Flyway 16 schemas và khung Modular Monolith sạch.
 - **Dependencies thêm vào `pom.xml`:** `flyway-core`, `flyway-database-postgresql`, `springdoc-openapi-starter-webmvc-ui`, `com.fasterxml.uuid:java-uuid-generator`.
 - **Checklist theo thứ tự & phụ thuộc:**
-  - [ ] `T0.1` Tạo `docker/docker-compose.yml` với profiles (`core`, `mail`, để sẵn `cache`, `messaging`, `storage`, `observability`) và file `.env.example`.
-  - [ ] `T0.2` Sửa `backend/src/main/resources/application.yaml` đọc env vars (`${DB_USERNAME:postgres}`), cấu hình Flyway, đổi `ddl-auto: validate` *(phụ thuộc T0.1)*.
-  - [ ] `T0.3` Viết `V1__init_schemas.sql` khởi tạo 16 schema *(phụ thuộc T0.2)*.
-  - [ ] `T0.4` Tạo gói `common/` (`ApiResponse`, `PageResponse`, `ErrorCode`, `GlobalExceptionHandler`, `BaseAuditEntity`, `UuidV7Generator`, `CodeGenerator`, `ClockConfig`, `OpenApiConfig`) và dọn 8 thư mục layer trống cũ.
+  - [x] `T0.1` Tạo `docker/docker-compose.yml` với profiles (`core`, `mail`, để sẵn `cache`, `messaging`, `storage`, `observability`) và file `.env.example`.
+  - [x] `T0.2` Sửa `backend/src/main/resources/application.yaml` đọc env vars (`${DB_USERNAME:postgres}`), cấu hình Flyway, đổi `ddl-auto: validate` *(phụ thuộc T0.1)*.
+  - [x] `T0.3` Viết `V1__init_schemas.sql` khởi tạo 16 schema *(phụ thuộc T0.2)*.
+  - [x] `T0.4` Tạo gói `common/` (`ApiResponse`, `PageResponse`, `ErrorCode`, `GlobalExceptionHandler`, `BaseAuditEntity`, `UuidV7Generator`, `CodeGenerator`, `ClockConfig`, `OpenApiConfig`) và dọn 8 thư mục layer trống cũ.
 - **Definition of Done:** `docker compose --profile core --profile mail up -d` chạy ổn; `./mvnw.cmd test` xanh; mở được Swagger `:8082/swagger-ui.html`; Postgres có đủ 16 schema.
 
 ---

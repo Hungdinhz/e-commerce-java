@@ -11,8 +11,8 @@
 	<groupId>com.example</groupId>
 	<artifactId>e-commerce-java</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
+	<name>e-commerce-java</name>
+	<description>Supermarket E-Commerce Omnichannel Modular Monolith</description>
 	<url/>
 	<licenses>
 		<license/>
@@ -28,11 +28,21 @@
 	</scm>
 	<properties>
 		<java.version>25</java.version>
+		<springdoc.version>3.0.2</springdoc.version>
+		<java-uuid-generator.version>5.1.0</java-uuid-generator.version>
 	</properties>
 	<dependencies>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-flyway</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.flywaydb</groupId>
+			<artifactId>flyway-database-postgresql</artifactId>
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -45,6 +55,16 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webmvc</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springdoc</groupId>
+			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+			<version>${springdoc.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>com.fasterxml.uuid</groupId>
+			<artifactId>java-uuid-generator</artifactId>
+			<version>${java-uuid-generator.version}</version>
 		</dependency>
 
 		<dependency>
@@ -82,6 +102,7 @@
 			<artifactId>h2</artifactId>
 			<scope>test</scope>
 		</dependency>
+		<!-- Planned replacement with spring-boot-starter-oauth2-resource-server (RS256 + JWKS) in Phase 1 -->
 		<dependency>
 			<groupId>io.jsonwebtoken</groupId>
 			<artifactId>jjwt-api</artifactId>
